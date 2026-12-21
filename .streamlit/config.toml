@@ -1,0 +1,28 @@
+[server]
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "sans-serif"
+baseRadius = "large"
+buttonRadius = "medium"
+showWidgetBorder = true
+showSidebarBorder = true
+
+[theme.light]
+primaryColor = "#0F766E"
+backgroundColor = "#FBFDFD"
+secondaryBackgroundColor = "#EDF4F3"
+textColor = "#142B32"
+borderColor = "#C8D8D8"
+chartCategoricalColors = ["#0F766E", "#B54725", "#4656A6", "#826215", "#9E4073"]
+
+[theme.dark]
+primaryColor = "#107C73"
+backgroundColor = "#101D22"
+secondaryBackgroundColor = "#192B31"
+textColor = "#EFF8F7"
+borderColor = "#415960"
+chartCategoricalColors = ["#54C9BB", "#FF9B76", "#AAB7FF", "#EDC96B", "#F49AC4"]

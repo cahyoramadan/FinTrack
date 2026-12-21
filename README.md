@@ -1,101 +1,44 @@
 # FinTrack
 
-**Personal Finance Management Dashboard**
+FinTrack is a local personal finance dashboard built with Streamlit and SQLite. It supports Indonesian and English, and stores financial data on this computer in `data/fintrack.db`.
 
-FinTrack is a personal finance dashboard built with Python, Streamlit, and SQLite. It is designed for one user and supports Indonesian and English interface labels.
+## Features
 
-## Current progress
+- Dashboard with monthly income, expenses, net balance, six-month cash flow and spending by category.
+- Add, edit and delete income and expense transactions; filter dashboard totals by month.
+- Manage expense and income categories. Starter categories are created automatically on first launch.
+- Set monthly category budgets and track spending against each limit.
+- Create savings goals and update progress.
+- Export transaction data to CSV.
+- Build daily, weekly (Monday start), monthly, and yearly reports for an inclusive date range, and download the summary as CSV.
+- Save a local display name in Settings. This profile does not provide authentication.
 
-### Stage 1: Project setup
-- [x] Initial Streamlit application
-- [x] Clean white starter layout
-- [x] Indonesian / English language selector
-- [x] SQLite database initialization
-- [x] Database schema for transactions, categories, budgets, and savings goals
+## Run locally
 
-### Planned stages
-- [ ] Transaction CRUD
-- [ ] Income and expense categories
-- [ ] Dashboard metrics and charts
-- [ ] Monthly budgets
-- [ ] Savings goals
-- [ ] CSV / PDF reports
-- [ ] Tests and deployment
-
-## Requirements
-
-- Python 3.10 or newer
-- pip
-
-## Installation
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/USERNAME/fintrack.git
-cd fintrack
-```
-
-Replace `USERNAME` with your GitHub username.
-
-### 2. Create a virtual environment
-
-Windows PowerShell:
+Requires Python 3.10 or newer.
 
 ```powershell
 py -m venv .venv
-.venv\\Scripts\\Activate.ps1
-```
-
-macOS / Linux:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 4. Run the application
-
-```bash
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Streamlit will display a local URL, usually `http://localhost:8501`.
+Open the local address printed by Streamlit, usually `http://localhost:8501`. The database and its tables are created automatically on first launch. Existing database contents are retained.
 
-## Database
+## Run in the background on Windows
 
-The SQLite database is created automatically at `data/fintrack.db` on the first app launch.
+From the project directory in PowerShell, after setting up `.venv`:
 
-The database file is intentionally excluded from Git because it contains local user data. The schema is versioned in `database/schema.sql`.
-
-## Project structure
-
-```text
-fintrack/
-├── app.py
-├── config.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── database/
-│   ├── __init__.py
-│   ├── db.py
-│   └── schema.sql
-└── data/
-    └── fintrack.db  # generated locally, not committed
+```powershell
+.\fintrack.ps1 start
+.\fintrack.ps1 status
+.\fintrack.ps1 reset
+.\fintrack.ps1 stop
 ```
 
-## Privacy
+Open http://127.0.0.1:8501. `reset` restarts the server without deleting data. This launcher controls only processes it started. If you specify `-Port 8502`, use the same port with each command. Logs are in `.fintrack-run/`.
 
-FinTrack currently runs locally and does not send financial records to an external service. Do not commit your generated database or real financial data to GitHub.
+## Data and privacy
 
-## License
-
-MIT. Add a `LICENSE` file before publishing if you want to distribute the project under this license.
+All records are stored locally. FinTrack does not require an account or send records to an external service. The local database is excluded from Git; keep a separate backup if you need to preserve your records.
