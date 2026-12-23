@@ -5,6 +5,26 @@ CREATE TABLE IF NOT EXISTS categories (
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS asset_types (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS asset_groups (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS assets (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    type_id INTEGER NOT NULL REFERENCES asset_types(id),
+    group_id INTEGER REFERENCES asset_groups(id) ON DELETE SET NULL,
+    opening_balance INTEGER NOT NULL DEFAULT 0,
+    description TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS transactions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     transaction_date TEXT NOT NULL,
@@ -13,6 +33,7 @@ CREATE TABLE IF NOT EXISTS transactions (
     description TEXT NOT NULL,
     amount REAL NOT NULL CHECK (amount > 0),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    asset_id INTEGER REFERENCES assets(id),
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
 );
 
@@ -26,13 +47,15 @@ CREATE TABLE IF NOT EXISTS budgets (
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS savings_goals (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    target_amount REAL NOT NULL CHECK (target_amount > 0),
-    current_amount REAL NOT NULL DEFAULT 0 CHECK (current_amount >= 0),
-    target_date TEXT,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+    token_hash TEXT PRIMARY KEY,
+    created_at INTEGER NOT NULL,
+    last_seen INTEGER NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_transactions_date

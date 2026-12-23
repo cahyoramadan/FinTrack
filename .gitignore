@@ -7,6 +7,9 @@ venv/
 
 # Local database and generated data
 .fintrack-run/
+frontend/node_modules/
+frontend/dist/
+frontend/build.log
 data/*.db
 data/*.sqlite
 data/*.sqlite3

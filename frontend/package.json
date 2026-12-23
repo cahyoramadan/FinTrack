@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@animate-ui/react": "^2.5.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "motion": "^15.0.3",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^6.4.6"
+  }
+}
